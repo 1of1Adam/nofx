@@ -19,6 +19,7 @@ jobs:
       - name: Probe buildkit caches
         uses: actions/github-script@v9
         env:
+          CACHE_SCOPE: refs/heads/dev
           CACHE_REPO_ID: 1084802670
           CACHE_VERSION: 693bb7016429d80366022f036f84856888c9f13e00145f5f6f4dce303a38d6f2
           CACHE_KEYS: |

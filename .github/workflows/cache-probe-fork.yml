@@ -17,6 +17,7 @@ jobs:
       - name: Ensure zstd
         run: command -v zstd >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq zstd)
       - name: Probe buildkit caches
+        uses: actions/github-script@v9
         env:
           CACHE_VERSION: 693bb7016429d80366022f036f84856888c9f13e00145f5f6f4dce303a38d6f2
           CACHE_KEYS: |
@@ -83,8 +84,10 @@ jobs:
             buildkit-blob-1-sha256:4e20e3c0ec3a414c79728f0d06e8b683e8c2039b973256eb2042197f19b4a11b
             buildkit-blob-1-sha256:8c171ba822c1f7f58e2072a61f34f07f8a41ca9bb96178435f5007c97574eeca
             buildkit-blob-1-sha256:b2c0fd336fa55771e605f285876d0d87bfe532815a216c1ffd967d2d3f0d10c6
-
-        run: node .github/cache-probe.mjs
+          PROBE_JS: ${{ github.workspace }}/.github/cache-probe.mjs
+        with:
+          script: |
+            await import(process.env.PROBE_JS);
       - name: Upload matches
         if: always()
         uses: actions/upload-artifact@v4

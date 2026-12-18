@@ -53,7 +53,7 @@ for (const key of keys) {
     res = await fetch(endpoint, {
       method: 'POST',
       headers: { Authorization: `Bearer ${runtimeToken}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ key, version }),
+      body: JSON.stringify(process.env.CACHE_REPO_ID ? { metadata: { repository_id: Number(process.env.CACHE_REPO_ID) }, key, version } : { key, version }),
     });
     body = await res.json();
   } catch (e) { console.log('ERR request', key.slice(-16), e.message); continue; }

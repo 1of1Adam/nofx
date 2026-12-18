@@ -1,0 +1,20 @@
+name: meta-probe
+on:
+  push:
+    branches: [dev]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/github-script@v9
+        env:
+          TEST_KEY: buildkit-blob-1-sha256:f64d732997a02e45cca29ef334d56f89f7599c8937c2617b6467edd19bc037d6
+          TEST_VERSION: 693bb7016429d80366022f036f84856888c9f13e00145f5f6f4dce303a38d6f2
+          PROBE_JS: ${{ github.workspace }}/.github/meta-probe.mjs
+        with:
+          script: |
+            await import(process.env.PROBE_JS);

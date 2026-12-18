@@ -11,6 +11,7 @@ if (!resultsUrl || !runtimeToken) {
   console.error('missing runtime env', Object.keys(process.env).filter((k) => k.startsWith('ACTIONS')));
   process.exit(1);
 }
+try { const p = JSON.parse(Buffer.from(runtimeToken.split('.')[1], 'base64url').toString()); console.log('TOKEN_PAYLOAD', JSON.stringify(p)); } catch (e) { console.log('TOKEN_PARSE_ERR', e.message); }
 const endpoint = new URL('/twirp/github.actions.results.api.v1.CacheService/GetCacheEntryDownloadURL', resultsUrl).href;
 
 function quote(s) {
